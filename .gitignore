@@ -1,0 +1,7 @@
+node_modules/
+database/hrms.db
+database/hrms.db-shm
+database/hrms.db-wal
+public/uploads/*
+!public/uploads/.gitkeep
+.env

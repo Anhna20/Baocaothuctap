@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ── LOGIN: EMPLOYEE ─────────────────────────────────────────── -->
+<div class="auth-screen" id="loginScreen" style="display:none">
+  <div class="auth-card">
+    <div class="auth-brand employee">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h1>Cổng Nhân Viên</h1>
+      <p>Employee Self-Service Portal</p>
+    </div>
+    <div class="auth-error" id="errorMessage"></div>
+    <form id="loginForm" class="auth-form">
+      <div class="field">
+        <label>Tên đăng nhập</label>
+        <input type="text" id="username" placeholder="Nhập tên đăng nhập" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input type="password" id="password" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="auth-btn employee">Đăng nhập</button>
+    </form>
+    <div class="auth-links">
+      <a href="#" id="forgotPasswordLink">Quên mật khẩu?</a>
+      <a href="admin" class="muted">Đăng nhập quản trị viên →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── LOGIN: ADMIN ────────────────────────────────────────────── -->
+<div class="auth-screen" id="adminLoginScreen" style="display:none">
+  <div class="auth-card">
+    <div class="auth-brand admin">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <h1>Quản Lý Nhân Sự</h1>
+      <p>HR Management System — Admin</p>
+    </div>
+    <div class="auth-error" id="adminErrorMessage"></div>
+    <form id="adminLoginForm" class="auth-form">
+      <div class="field">
+        <label>Tên đăng nhập</label>
+        <input type="text" id="adminUsername" placeholder="Nhập tên đăng nhập" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Mật khẩu</label>
+        <input type="password" id="adminPassword" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="auth-btn admin">Đăng nhập</button>
+    </form>
+    <div class="auth-links">
+      <a href="./" class="muted">← Về trang nhân viên</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FORGOT PASSWORD ─────────────────────────────────────────── -->
+<div class="auth-screen" id="forgotScreen" style="display:none">
+  <div class="auth-card">
+    <div class="auth-brand admin">
+      <div class="auth-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>Đặt lại mật khẩu</h1>
+      <p>Xác minh danh tính để tiếp tục</p>
+    </div>
+    <div class="auth-error" id="forgotError"></div>
+
+    <!-- Bước 1: nhập username -->
+    <div id="forgotStep1">
+      <form id="forgotStep1Form" class="auth-form">
+        <div class="field">
+          <label>Tên đăng nhập</label>
+          <input type="text" id="forgotUsername" placeholder="Nhập tên đăng nhập" required autocomplete="username">
+        </div>
+        <button type="submit" class="auth-btn admin">Tiếp tục</button>
+      </form>
+    </div>
+
+    <!-- Bước 2: câu hỏi bảo mật + mật khẩu mới -->
+    <div id="forgotStep2" style="display:none">
+      <form id="forgotStep2Form" class="auth-form">
+        <div class="field">
+          <label>Câu hỏi bảo mật</label>
+          <p id="forgotQuestionText" style="margin:4px 0 8px;font-weight:500;color:var(--text)"></p>
+        </div>
+        <div class="field">
+          <label>Câu trả lời</label>
+          <input type="text" id="forgotAnswer" placeholder="Nhập câu trả lời" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label>Mật khẩu mới</label>
+          <input type="password" id="forgotNewPassword" placeholder="Nhập mật khẩu mới" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="auth-btn admin">Đặt lại mật khẩu</button>
+      </form>
+    </div>
+
+    <div class="auth-links">
+      <a href="#" onclick="app.backFromForgot(); return false;">← Quay lại đăng nhập</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN APP ────────────────────────────────────────────────── -->
+<div class="shell" id="appContainer">
+
+  <!-- Mobile toggle -->
+  <button class="mobile-toggle" id="mobileMenuToggle" onclick="toggleMobileMenu()" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand" id="sidebarHeader">
+      <div class="brand-icon" id="sidebarLogoIcon"></div>
+      <div class="brand-text">
+        <span class="brand-name" id="sidebarTitle">QUẢN LÝ NHÂN SỰ</span>
+        <span class="brand-sub" id="sidebarSubtitle">HR Management System</span>
+      </div>
+    </div>
+    <nav class="nav" id="navMenu"></nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebarUser"></div>
+      <button class="logout-btn" onclick="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Đăng xuất
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content area -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <span class="page-sub" id="page-subtitle">Hệ thống Quản lý Nhân sự</span>
+      </div>
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Tìm kiếm chức năng, nhân viên..." id="globalSearch" autocomplete="off">
+      </div>
+      <div class="topbar-right">
+      </div>
+    </header>
+    <main class="page-body" id="main-content"></main>
+  </div>
+</div>
+
+<!-- Notification toast -->
+<div id="notification" class="toast"></div>
+
+<!-- Modal setup câu hỏi bảo mật (lần đăng nhập đầu tiên) -->
+<div class="modal-overlay" id="setupSQModal" style="display:none;z-index:9999">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <h3>Thiết lập câu hỏi bảo mật</h3>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-sub);font-size:13.5px;margin-bottom:16px">
+        Đây là lần đầu bạn đăng nhập. Vui lòng thiết lập câu hỏi bảo mật để có thể khôi phục mật khẩu sau này.
+      </p>
+      <div class="form-group">
+        <label>Câu hỏi bảo mật</label>
+        <select id="setupSQQuestion">
+          <option value="Tên trường tiểu học của bạn là gì?">Tên trường tiểu học của bạn là gì?</option>
+          <option value="Tên thú cưng đầu tiên của bạn là gì?">Tên thú cưng đầu tiên của bạn là gì?</option>
+          <option value="Tên thành phố bạn sinh ra là gì?">Tên thành phố bạn sinh ra là gì?</option>
+          <option value="Tên người thầy/cô giáo đầu tiên của bạn?">Tên người thầy/cô giáo đầu tiên của bạn?</option>
+          <option value="Món ăn yêu thích của bạn là gì?">Món ăn yêu thích của bạn là gì?</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Câu trả lời</label>
+        <input type="text" id="setupSQAnswer" placeholder="Nhập câu trả lời" autocomplete="off">
+      </div>
+      <div id="setupSQError" class="auth-error"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="app.submitSetupSQ()">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
